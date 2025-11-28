@@ -8,11 +8,9 @@
   --color-bg: #0b0b0f;
   --color-primary: #f5f6fb;
   --color-secondary: #11131a;
+  --color-surface: #0f131d;
 }
 
-/* ----------------------------------
-   3. TIPOGRAFÍA Y BODY
----------------------------------- */
 html {
   font-size: var(--font-size-base);
 }
@@ -27,10 +25,7 @@ body {
   flex-direction: column;
 }
 
-/* ----------------------------------
-   4. LAYOUT GENERAL
----------------------------------- */
-.container {
+.container-jp {
   width: min(1800px, 90%);
   margin: 0 auto;
   padding: 1rem 0;
@@ -39,22 +34,37 @@ body {
 header,
 footer {
   background: var(--color-secondary);
-  padding: 1.5rem 0;
+  padding: 0.1rem 0;
 }
 
 header {
-  position: sticky;
   top: 0;
   z-index: 10;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 main {
-  padding: 2rem 0;
+  padding: 1rem 0;
   flex: 1;
 }
 
-.menu {
+.menu-jp {
   display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1.5rem;
+  list-style: none;
+  font-size: 1.1em;
+  padding: 0;
+}
+
+.footer-jp {
+  display: flex;
+  justify-content: center;
+}
+
+.footer-jp li {
+  color: var(--color-text-muted);
 }
 
 h1,
@@ -67,9 +77,27 @@ p {
   color: var(--color-text-muted);
 }
 
-/* ----------------------------------
-   5. ELEMENTOS COMUNES
----------------------------------- */
+.cards-container-jp {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  padding: 0;
+}
+
+.card-jp {
+  background: var(--color-surface);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 14px 28px -24px rgba(0, 0, 0, 0.85);
+  text-align: center;
+}
+.card-jp img {
+  display: block;
+  margin: 8px auto;
+}
+
 a {
   color: var(--color-primary);
   text-decoration: none;
@@ -79,6 +107,10 @@ a:hover {
   font-weight: bolder;
   text-decoration: none;
   font-size: 1.04em;
+}
+
+footer a {
+  color: var(--color-text-muted);
 }
 
 button {
@@ -94,9 +126,6 @@ button:hover {
   opacity: 0.9;
 }
 
-/* ----------------------------------
-   6. UTILIDADES
----------------------------------- */
 .text-center {
   text-align: center;
 }
