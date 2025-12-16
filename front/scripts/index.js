@@ -1,10 +1,12 @@
 const renderCards = require("./renderCards");
 const axios = require("axios");
-const URL = "https://students-api.up.railway.app/movies";
+const URL = "http://localhost:3000/movies";
 
 // $.get(URL, (data) => {
 //   renderCards(data);
 // });
+
+//https://students-api.up.railway.app/movies
 
 (async () => {
   try {
