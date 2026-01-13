@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <style>
+      .nav-tabs {
+        --bs-nav-tabs-border-color: #1f1f1f;
+        --bs-nav-tabs-link-active-color: #f8f9fa;
+        --bs-nav-tabs-link-active-bg: #343a40;
+      }
+
+      .nav-tabs .nav-link {
+        color: #ced4da;
+      }
+
+      .nav-tabs .nav-link:hover {
+        color: #f8f9fa;
+      }
+
+      .nav-link {
+        color: #f8f9fa;
+      }
+
+      .nav-link:hover {
+        color: #adb5bd;
+      }
+      legend.form-label {
+        margin-bottom: 0.5rem;
+        font-size: var(--bs-body-font-size);
+        font-weight: 500;
+      }
+    </style>
+    <title>Add Movie</title>
+  </head>
+  <body class="bg-black text-white vh-100 overflow-hidden">
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <header class="bg-dark">
+      <div class="container p-3">
+        <nav>
+          <ul class="nav nav-tabs justify-content-end">
+            <li class="nav-item">
+              <a class="nav-link active" href="../index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Add Movie</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="./recommended-sites.html"
+                >Recommended Sites</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="./about-me.html">About Me</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <h1 class="text-center mt-3">Add movie</h1>
+      <form class="row g-3" id="form-add-movie">
+        <div class="col-md-9">
+          <label for="title" class="form-label">Title</label>
+          <input type="text" class="form-control" id="title" name="title" />
+        </div>
+        <div class="col-md-3">
+          <label for="year" class="form-label">Year</label>
+          <input type="number" class="form-control" id="year" name="year" />
+        </div>
+        <div class="col-8">
+          <label for="director" class="form-label">Director</label>
+          <input
+            type="text"
+            class="form-control"
+            id="director"
+            name="director"
+          />
+        </div>
+        <div class="col-2">
+          <label for="duration" class="form-label">Duration</label>
+          <input
+            type="text"
+            class="form-control"
+            id="duration"
+            placeholder="Example: 1h 23min"
+            name="duration"
+          />
+        </div>
+        <div class="col-md-2">
+          <label for="rating" class="form-label">Rating</label>
+          <input
+            type="number"
+            class="form-control"
+            id="rating"
+            placeholder="Example: 8.9"
+            name="rating"
+            step="0.1"
+          />
+        </div>
+        <div class="col-12">
+          <fieldset>
+            <legend class="form-label">Genre(s)</legend>
+            <div class="form-check form-check-inline">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="action"
+                value="Action"
+                name="genre"
+              />
+              <label class="form-check-label" for="action">Action</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="adventure"
+                value="Adventure"
+                name="genre"
+              />
+              <label class="form-check-label" for="adventure">Adventure</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="comedy"
+                value="Comedy"
+                name="genre"
+              />
+              <label class="form-check-label" for="comedy">Comedy</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="drama"
+                value="Drama"
+                name="genre"
+              />
+              <label class="form-check-label" for="drama">Drama</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="science-fiction"
+                value="Science Fiction"
+                name="genre"
+              />
+              <label class="form-check-label" for="science-fiction"
+                >Science Fiction</label
+              >
+            </div>
+            <div class="form-check form-check-inline">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="fantasy"
+                value="Fantasy"
+                name="genre"
+              />
+              <label class="form-check-label" for="fantasy">Fantasy</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="horror"
+                value="Horror"
+                name="genre"
+              />
+              <label class="form-check-label" for="horror">Horror</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="thriller"
+                value="Thriller"
+                name="genre"
+              />
+              <label class="form-check-label" for="thriller">Thriller</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="romance"
+                value="Romance"
+                name="genre"
+              />
+              <label class="form-check-label" for="romance">Romance</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="animation"
+                value="Animation"
+                name="genre"
+              />
+              <label class="form-check-label" for="animation">Animation</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="crime"
+                value="Crime"
+                name="genre"
+              />
+              <label class="form-check-label" for="crime">Crime</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="mystery"
+                value="Mystery"
+                name="genre"
+              />
+              <label class="form-check-label" for="mystery">Mystery</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="documentary"
+                value="Documentary"
+                name="genre"
+              />
+              <label class="form-check-label" for="documentary"
+                >Documentary</label
+              >
+            </div>
+            <div class="form-check form-check-inline">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="musical"
+                value="Musical"
+                name="genre"
+              />
+              <label class="form-check-label" for="musical">Musical</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="family"
+                value="Family"
+                name="genre"
+              />
+              <label class="form-check-label" for="family">Family</label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="col-md-12">
+          <label for="poster" class="form-label">Poster</label>
+          <input
+            type="url"
+            class="form-control"
+            id="poster"
+            name="poster"
+            placeholder="paste here a link to the movie's poster image (jpg, png)"
+          />
+        </div>
+        <div class="d-grid col-6 mx-auto m-4 gap-2">
+          <button type="button" class="btn btn-secondary" id="btn-submit">
+            Submit
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-reset">
+            Reset
+          </button>
+        </div>
+      </form>
+    </main>
+    <footer class="p-3 bg-dark text-center">
+      <div class="container">
+        <div class="">©2026 Juan Pablo Hormiga Leal Styled with Bootstrap</div>
+      </div>
+    </footer>
+    <script src="../scripts/add-movie.js"></script>
+  </body>
+</html>
