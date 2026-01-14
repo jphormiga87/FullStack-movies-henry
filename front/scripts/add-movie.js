@@ -1,28 +1,31 @@
-const input_title = document.getElementById("title");
-const input_year = document.getElementById("year");
-const input_director = document.getElementById("director");
-const input_duration = document.getElementById("duration");
-const input_rate = document.getElementById("rating");
-const input_poster = document.getElementById("poster");
-
 const btn_submit = document.getElementById("btn-submit");
 const btn_reset = document.getElementById("btn-reset");
 const form = document.getElementById("form-add-movie");
 
+//const axios = require("axios");
 const getMovieData = () => {
-  const input_genre = [
-    ...document.querySelectorAll('input[name="genre"]:checked'),
-  ].map((i) => i.value);
-  const newMovie = {
-    title: input_title.value,
-    year: input_year.value,
-    director: input_director.value,
-    duration: input_duration.value,
-    genre: input_genre,
-    rate: input_rate.value,
-    poster: input_poster.value,
+  const movieData = {
+    title: document.getElementById("title").value,
+    year: document.getElementById("year").value,
+    director: document.getElementById("director").value,
+    duration: document.getElementById("duration").value,
+    genre: [...document.querySelectorAll('input[name="genre"]:checked')].map(
+      (i) => i.value
+    ),
+    rate: document.getElementById("rating").value,
+    poster: document.getElementById("poster").value,
   };
-  return newMovie;
+  return movieData;
+};
+
+const addMovie = async (newMovie) => {
+  try {
+    await axios.post("http://localhost:3000/movies", newMovie);
+    alert("Movie added successfully!");
+    form.reset();
+  } catch (error) {
+    console.error("There was an error adding the movie:", error);
+  }
 };
 
 const isValidUrl = (value) => {
@@ -34,8 +37,8 @@ const isValidUrl = (value) => {
   }
 };
 
-const validateForm = (newMovie) => {
-  const { title, year, director, duration, genre, rate, poster } = newMovie;
+const validateForm = (movieData) => {
+  const { title, year, director, duration, genre, rate, poster } = movieData;
 
   if (
     title === "" ||
@@ -59,7 +62,8 @@ const validateForm = (newMovie) => {
   } else if (!isValidUrl(poster)) {
     alert("Please enter a valid URL for the poster");
   } else {
-    alert("Movie added successfully!");
+    //addMovie(movieData);
+    console.log(movieData);
   }
 };
 

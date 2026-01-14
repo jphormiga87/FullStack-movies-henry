@@ -11,4 +11,23 @@ module.exports = {
         .json({ error: "Failed to fetch movies data", details: err.message });
     }
   },
+  addMovie: async (req, res) => {
+    try {
+      const { title, year, director, duration, genre, rate, poster } = req.body;
+      const newMovie = await moviesServices.addMovie({
+        title,
+        year,
+        director,
+        duration,
+        genre,
+        rate,
+        poster,
+      });
+      res.status(201).json(newMovie);
+    } catch (err) {
+      res
+        .status(500)
+        .json({ error: "Failed to add movie", details: err.message });
+    }
+  },
 };
