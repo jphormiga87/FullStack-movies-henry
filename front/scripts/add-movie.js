@@ -2,7 +2,6 @@ const btn_submit = document.getElementById("btn-submit");
 const btn_reset = document.getElementById("btn-reset");
 const form = document.getElementById("form-add-movie");
 
-//const axios = require("axios");
 const getMovieData = () => {
   const movieData = {
     title: document.getElementById("title").value,
@@ -18,14 +17,16 @@ const getMovieData = () => {
   return movieData;
 };
 
-const addMovie = async (newMovie) => {
-  try {
-    await axios.post("http://localhost:3000/movies", newMovie);
-    alert("Movie added successfully!");
-    form.reset();
-  } catch (error) {
-    console.error("There was an error adding the movie:", error);
-  }
+const sendMovie = async (movieData) => {
+  const response = await fetch("http://localhost:3000/movies", {
+    body: JSON.stringify(movieData),
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  alert("Movie added successfully");
+  form.reset();
 };
 
 const isValidUrl = (value) => {
@@ -62,8 +63,7 @@ const validateForm = (movieData) => {
   } else if (!isValidUrl(poster)) {
     alert("Please enter a valid URL for the poster");
   } else {
-    //addMovie(movieData);
-    console.log(movieData);
+    sendMovie(movieData);
   }
 };
 
