@@ -1,10 +1,9 @@
 const { Router } = require("express");
-const { getAllMovies } = require("../controllers/moviesController");
-const { addMovie } = require("../services/moviesServices");
+const moviesController = require("../controllers/moviesController");
 
 const moviesRouter = Router();
 
-moviesRouter.get("/", getAllMovies);
-moviesRouter.post("/", addMovie);
+moviesRouter.get("/", moviesController.getAllMovies);
+moviesRouter.post("/", moviesController.addMovie);
 
 module.exports = moviesRouter;

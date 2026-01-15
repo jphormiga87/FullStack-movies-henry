@@ -10,7 +10,11 @@ module.exports = {
     }
   },
   addMovie: async (movieData) => {
-    const newMovie = await Movie.create(movieData);
-    return newMovie;
+    try {
+      const newMovie = await Movie.create(movieData);
+      return newMovie;
+    } catch (err) {
+      console.log("could not add movie:", err);
+    }
   },
 };

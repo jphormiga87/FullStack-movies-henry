@@ -23,11 +23,11 @@ module.exports = {
         rate,
         poster,
       });
-      res.status(201).json(newMovie);
+      res.status(201).send("Movie added successfully");
     } catch (err) {
       res
         .status(500)
-        .json({ error: "Failed to add movie", details: err.message });
+        .json({ error: "Failed to add movie:", details: err.message });
     }
   },
 };
