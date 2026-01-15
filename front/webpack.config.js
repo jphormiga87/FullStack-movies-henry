@@ -1,7 +1,10 @@
 module.exports = {
-  entry: "./scripts/index.js",
+  entry: {
+    home: "./scripts/index.js",
+    addMovie: "./scripts/add-movie.js",
+  },
   output: {
     path: __dirname + "/public",
-    filename: "bundle.js",
+    filename: "[name].bundle.js",
   },
 };
